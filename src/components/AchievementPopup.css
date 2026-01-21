@@ -1,0 +1,183 @@
+/**
+ * ============================================================================
+ * ACHIEVEMENT POPUP - STYLES
+ * ============================================================================
+ * 
+ * Celebratory popup with rarity-based theming and animations.
+ */
+
+.achievement-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+}
+
+.achievement-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 380px;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.98) 0%, rgba(15, 23, 42, 0.99) 100%);
+  border-radius: 28px;
+  padding: 40px 32px 32px;
+  z-index: 2001;
+  text-align: center;
+  border: 2px solid var(--rarity-color);
+  box-shadow: 
+    0 0 60px color-mix(in srgb, var(--rarity-color) 40%, transparent),
+    0 20px 60px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+/* Glow Effect */
+.popup-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--rarity-color) 20%, transparent) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+  animation: rotateGlow 10s linear infinite;
+}
+
+@keyframes rotateGlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Content */
+.popup-content {
+  position: relative;
+  z-index: 1;
+}
+
+.popup-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rarity-color);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.popup-icon {
+  font-size: 72px;
+  margin-bottom: 20px;
+  display: inline-block;
+  filter: drop-shadow(0 4px 20px color-mix(in srgb, var(--rarity-color) 50%, transparent));
+}
+
+.popup-name {
+  font-size: 28px;
+  font-weight: 800;
+  color: white;
+  margin: 0 0 12px 0;
+  font-family: 'Fredoka One', cursive;
+}
+
+.popup-description {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+}
+
+.popup-reward {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--rarity-gradient);
+  border-radius: 30px;
+  margin-bottom: 16px;
+}
+
+.reward-icon {
+  font-size: 20px;
+}
+
+.reward-points {
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+}
+
+.popup-rarity {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rarity-color);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Close Button */
+.popup-close {
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px 32px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.popup-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.02);
+}
+
+/* Rarity-specific animations */
+.achievement-popup.legendary {
+  animation: legendaryPulse 2s ease-in-out infinite;
+}
+
+@keyframes legendaryPulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 60px rgba(245, 158, 11, 0.4),
+      0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+  50% {
+    box-shadow: 
+      0 0 100px rgba(245, 158, 11, 0.6),
+      0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.achievement-popup.epic {
+  animation: epicPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes epicPulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 60px rgba(168, 85, 247, 0.4),
+      0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+  50% {
+    box-shadow: 
+      0 0 80px rgba(168, 85, 247, 0.5),
+      0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+}

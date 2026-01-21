@@ -1,0 +1,362 @@
+/**
+ * ============================================================================
+ * ACHIEVEMENTS PANEL - STYLES
+ * ============================================================================
+ * 
+ * Gamification-focused styling with rarity-based visual hierarchy.
+ * 
+ * Rarity Colors:
+ * - Common: Gray (#9ca3af)
+ * - Rare: Blue (#3b82f6)
+ * - Epic: Purple (#a855f7)
+ * - Legendary: Gold (#f59e0b)
+ */
+
+.achievements-panel {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Level Card */
+.level-card {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+  border-radius: 24px;
+  padding: 28px;
+  margin-bottom: 32px;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.15);
+}
+
+.level-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.level-badge {
+  display: flex;
+  flex-direction: column;
+}
+
+.level-number {
+  font-size: 48px;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+  font-family: 'Fredoka One', cursive;
+  text-shadow: 0 4px 12px rgba(99, 102, 241, 0.5);
+}
+
+.level-title {
+  font-size: 18px;
+  color: #a5b4fc;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.level-stats {
+  display: flex;
+  gap: 24px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.stat-item .stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+}
+
+.stat-item .stat-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Level Progress */
+.level-progress-section {
+  margin-bottom: 24px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.level-progress-bar {
+  height: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.level-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+  border-radius: 6px;
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+}
+
+/* Quick Stats */
+.quick-stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.quick-stat {
+  flex: 1;
+  min-width: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+}
+
+.quick-stat-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.quick-stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+}
+
+.quick-stat-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+}
+
+/* Achievements Section */
+.achievements-section h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 20px 0;
+}
+
+/* Type Filter */
+.type-filter {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.type-filter button {
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.type-filter button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.type-filter button.active {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: #6366f1;
+  color: white;
+}
+
+/* Achievements Group */
+.achievements-group {
+  margin-bottom: 32px;
+}
+
+.achievements-group h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 16px 0;
+}
+
+/* Achievements Grid */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+/* Achievement Badge */
+.achievement-badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: rgba(30, 41, 59, 0.8);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.achievement-badge.unlocked {
+  border-color: var(--rarity-color);
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--rarity-color) 30%, transparent);
+}
+
+.achievement-badge.unlocked .badge-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: var(--rarity-gradient);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.badge-icon {
+  font-size: 36px;
+  flex-shrink: 0;
+}
+
+.locked-icon {
+  filter: grayscale(80%);
+  opacity: 0.5;
+}
+
+.badge-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.badge-name {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.achievement-badge.locked .badge-name {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.badge-description {
+  display: block;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.4;
+}
+
+/* Badge Progress (for locked) */
+.badge-progress {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.badge-progress-fill {
+  height: 100%;
+  background: var(--rarity-color);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.badge-progress-text {
+  display: block;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 4px;
+}
+
+/* Badge Points */
+.badge-points {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rarity-color);
+  white-space: nowrap;
+}
+
+.achievement-badge.locked .badge-points {
+  opacity: 0.5;
+}
+
+/* Badge Rarity */
+.badge-rarity {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--rarity-color);
+  background: color-mix(in srgb, var(--rarity-color) 15%, transparent);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+/* Rarity-specific glows */
+.achievement-badge.legendary.unlocked {
+  animation: legendaryGlow 2s ease-in-out infinite;
+}
+
+@keyframes legendaryGlow {
+  0%, 100% {
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 30px rgba(245, 158, 11, 0.5);
+  }
+}
+
+/* Empty State */
+.empty-achievements {
+  text-align: center;
+  padding: 48px 24px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .achievements-panel {
+    padding: 16px;
+  }
+
+  .level-header {
+    flex-direction: column;
+  }
+
+  .level-stats {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .stat-item {
+    align-items: flex-start;
+  }
+
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+}

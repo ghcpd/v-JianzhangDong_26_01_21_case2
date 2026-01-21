@@ -1,0 +1,212 @@
+/**
+ * ============================================================================
+ * HEADER COMPONENT - STYLES
+ * ============================================================================
+ * 
+ * Color Palette:
+ * - Primary gradient: Indigo to Purple (#6366f1 to #8b5cf6)
+ * - Secondary: White with opacity for glass effect
+ * - Accent: Bright colors for badges
+ * 
+ * Typography:
+ * - Logo: Fredoka One (playful, bold)
+ * - Stats: Nunito (friendly, readable)
+ * 
+ * Spacing System:
+ * - Base unit: 4px
+ * - Component padding: 16px (4x base)
+ * - Gap between elements: 12px (3x base)
+ */
+
+.header {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+  padding: 16px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+/* Logo Section */
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 40px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.logo-text h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 28px;
+  color: white;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.logo-tagline {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Stats Badges */
+.header-stats {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.stat-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.stat-badge:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.badge-icon {
+  font-size: 24px;
+}
+
+.badge-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.badge-label {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.badge-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+}
+
+/* Level Progress */
+.level-progress-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 150px;
+}
+
+.level-progress-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.level-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+}
+
+.level-progress-text {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+}
+
+/* Add Habit Button */
+.add-habit-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  color: #6366f1;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-habit-btn .btn-icon {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .header-content {
+    justify-content: center;
+  }
+
+  .header-stats {
+    margin-left: 0;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .level-progress-container {
+    order: 4;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .add-habit-btn {
+    order: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 12px 16px;
+  }
+
+  .logo-text h1 {
+    font-size: 22px;
+  }
+
+  .stat-badge {
+    padding: 6px 10px;
+  }
+
+  .badge-value {
+    font-size: 14px;
+  }
+
+  .add-habit-btn {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .btn-text {
+    display: none;
+  }
+}

@@ -1,0 +1,340 @@
+/**
+ * ============================================================================
+ * HABIT CARD COMPONENT - STYLES
+ * ============================================================================
+ * 
+ * Visual Design:
+ * - Card-based layout with subtle shadows and rounded corners
+ * - Category color applied as accent throughout the card
+ * - Glass-morphism effects for modern look
+ * - Responsive grid layout
+ * 
+ * Spacing System (4px base):
+ * - Card padding: 20px
+ * - Element gaps: 12px
+ * - Border radius: 16px (card), 8px (elements)
+ */
+
+.habit-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.habit-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--category-gradient);
+}
+
+.habit-card:hover {
+  border-color: var(--category-color);
+  box-shadow: 
+    0 8px 30px rgba(0, 0, 0, 0.4),
+    0 0 20px color-mix(in srgb, var(--category-color) 20%, transparent);
+}
+
+.habit-card.completed {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--category-color) 15%, rgba(30, 41, 59, 0.9)) 0%,
+    rgba(15, 23, 42, 0.95) 100%
+  );
+}
+
+.habit-card.paused {
+  opacity: 0.7;
+}
+
+/* Category Badge */
+.habit-category-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.category-icon {
+  font-size: 14px;
+}
+
+/* Menu */
+.habit-menu-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.habit-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.habit-menu {
+  position: absolute;
+  top: 52px;
+  right: 16px;
+  background: rgba(30, 41, 59, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 8px;
+  z-index: 20;
+  min-width: 140px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.habit-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.habit-menu button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.habit-menu button.delete-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+}
+
+/* Content */
+.habit-content {
+  margin-bottom: 16px;
+}
+
+.habit-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 8px 0;
+  padding-right: 40px;
+}
+
+.habit-description {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+}
+
+/* Streak */
+.habit-streak {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+}
+
+.streak-flame {
+  font-size: 28px;
+}
+
+.streak-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.streak-count {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fbbf24;
+  line-height: 1;
+}
+
+.streak-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.best-streak {
+  margin-left: auto;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+/* Weekly Progress */
+.weekly-progress {
+  margin-bottom: 12px;
+}
+
+.progress-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.progress-dot {
+  width: 28px;
+  height: 8px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.progress-dot.completed {
+  box-shadow: 0 0 8px var(--category-color);
+}
+
+.progress-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Frequency */
+.habit-frequency {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+/* Complete Button */
+.complete-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 2px solid;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 12px;
+}
+
+.complete-btn:not(.checked) {
+  background: transparent;
+  color: var(--category-color);
+}
+
+.complete-btn:not(.checked):hover {
+  background: color-mix(in srgb, var(--category-color) 15%, transparent);
+}
+
+.complete-btn.checked {
+  color: white;
+}
+
+.complete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.check-icon {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* Stats Footer */
+.habit-stats {
+  display: flex;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.habit-stats .stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.habit-stats .stat-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+}
+
+.habit-stats .stat-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Paused Overlay */
+.paused-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 20px 40px;
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+.paused-icon {
+  font-size: 32px;
+}
+
+.paused-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
