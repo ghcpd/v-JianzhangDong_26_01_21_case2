@@ -1,0 +1,103 @@
+/**
+ * ConfirmDialog Styles
+ * 
+ * Modal dialog styling with:
+ * - Full-screen overlay
+ * - Centered positioning
+ * - Smooth animations
+ * - Accessible focus states
+ */
+
+.confirm-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.confirm-dialog-card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s ease-out;
+}
+
+.confirm-dialog-title {
+  margin: 0 0 12px 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2D3436;
+}
+
+.confirm-dialog-message {
+  margin: 0 0 24px 0;
+  font-size: 16px;
+  color: #636E72;
+  line-height: 1.5;
+}
+
+.confirm-dialog-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.confirm-dialog-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.confirm-dialog-btn-cancel {
+  background-color: #DFE6E9;
+  color: #2D3436;
+}
+
+.confirm-dialog-btn-cancel:hover {
+  background-color: #B2BEC3;
+}
+
+.confirm-dialog-btn-confirm {
+  background-color: #FF6B6B;
+  color: white;
+}
+
+.confirm-dialog-btn-confirm:hover {
+  background-color: #EE5A52;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

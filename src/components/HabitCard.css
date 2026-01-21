@@ -1,0 +1,232 @@
+/**
+ * HabitCard Styles
+ * 
+ * Card component styling with:
+ * - Colorful left border matching habit color
+ * - Grid layout for stats display
+ * - Animated progress bar
+ * - Interactive button states
+ * - Responsive design for mobile
+ */
+
+.habit-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-left: 6px solid;
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.habit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.habit-card.paused {
+  opacity: 0.7;
+  background: #F8F9FA;
+}
+
+/* Header */
+.habit-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.habit-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.habit-icon {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.habit-name {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2D3436;
+}
+
+.habit-category {
+  font-size: 12px;
+  color: #636E72;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.paused-badge {
+  background: #636E72;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Stats Grid */
+.habit-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 16px;
+  background: #F8F9FA;
+  border-radius: 8px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-icon {
+  font-size: 24px;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2D3436;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #636E72;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Progress Bar */
+.progress-container {
+  margin-bottom: 12px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #636E72;
+  font-weight: 600;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #E9ECEF;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+  background: linear-gradient(90deg, currentColor, currentColor 50%, rgba(255,255,255,0.3));
+}
+
+/* Frequency Badge */
+.frequency-badge {
+  display: inline-block;
+  background: #E9ECEF;
+  color: #495057;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* Actions */
+.habit-actions {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 8px;
+}
+
+.action-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.complete-btn {
+  background: linear-gradient(135deg, #6C5CE7, #A29BFE);
+  color: white;
+}
+
+.complete-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+}
+
+.complete-btn.completed {
+  opacity: 1 !important;
+  cursor: default;
+}
+
+.complete-btn:disabled {
+  cursor: not-allowed;
+}
+
+.pause-btn {
+  background: #FFA500;
+  color: white;
+}
+
+.pause-btn:hover {
+  background: #FF8C00;
+  transform: translateY(-2px);
+}
+
+.delete-btn {
+  background: #FF6B6B;
+  color: white;
+  padding: 10px 12px;
+}
+
+.delete-btn:hover {
+  background: #EE5A52;
+  transform: scale(1.1);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .habit-stats {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .habit-actions {
+    grid-template-columns: 1fr;
+  }
+  
+  .habit-card {
+    padding: 16px;
+  }
+}
