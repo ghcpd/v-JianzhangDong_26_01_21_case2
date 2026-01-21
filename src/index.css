@@ -1,0 +1,329 @@
+/**
+ * ============================================================================
+ * GLOBAL CSS STYLES
+ * ============================================================================
+ * 
+ * Base styles and CSS custom properties for the Habit Quest application.
+ * 
+ * ============================================================================
+ * DESIGN SYSTEM DOCUMENTATION
+ * ============================================================================
+ * 
+ * COLOR PALETTE:
+ * -----------------------------------------------------------------------------
+ * The color scheme is designed to be vibrant, playful, and motivating while
+ * maintaining accessibility and readability.
+ * 
+ * Primary Colors:
+ * - Indigo (#6366f1): Main brand color, used for primary actions and header
+ * - Purple (#8b5cf6): Secondary accent, used in gradients and highlights
+ * 
+ * Category Colors (each represents a habit category):
+ * - Green (#22c55e): Health - represents vitality, growth, wellness
+ * - Blue (#3b82f6): Learning - wisdom, trust, knowledge
+ * - Purple (#8b5cf6): Productivity - ambition, creativity, efficiency
+ * - Orange (#f97316): Fitness - energy, enthusiasm, strength
+ * - Teal (#14b8a6): Mindfulness - calm, clarity, peace
+ * - Pink (#ec4899): Social - connection, warmth, relationships
+ * - Yellow (#eab308): Creativity - inspiration, optimism, ideas
+ * - Emerald (#10b981): Finance - prosperity, stability, growth
+ * 
+ * Achievement Rarity Colors:
+ * - Common (Gray #9ca3af): Basic achievements
+ * - Rare (Blue #3b82f6): Notable achievements
+ * - Epic (Purple #a855f7): Impressive achievements
+ * - Legendary (Gold #f59e0b): Outstanding achievements
+ * 
+ * Background & Surface Colors:
+ * - Dark background (#0f172a): Main app background
+ * - Surface dark (#1e293b): Card backgrounds, elevated surfaces
+ * - Overlay: rgba(0,0,0,0.7) with blur for modals
+ * 
+ * Text Colors:
+ * - Primary: white (#ffffff)
+ * - Secondary: rgba(255,255,255,0.7)
+ * - Tertiary: rgba(255,255,255,0.5)
+ * - Disabled: rgba(255,255,255,0.3)
+ * 
+ * TYPOGRAPHY HIERARCHY:
+ * -----------------------------------------------------------------------------
+ * Font Families:
+ * - Display/Logo: 'Fredoka One' - Playful, bold, memorable
+ * - Body/UI: 'Nunito' - Friendly, highly readable, modern
+ * 
+ * Font Sizes (rem-based for accessibility):
+ * - xs: 0.75rem (12px) - Labels, badges, metadata
+ * - sm: 0.875rem (14px) - Secondary text, descriptions
+ * - base: 1rem (16px) - Body text, buttons
+ * - lg: 1.125rem (18px) - Subheadings
+ * - xl: 1.25rem (20px) - Card titles
+ * - 2xl: 1.5rem (24px) - Section headings
+ * - 3xl: 1.875rem (30px) - Page titles
+ * - 4xl: 2.25rem (36px) - Hero numbers, level display
+ * 
+ * Font Weights:
+ * - Regular (400): Body text
+ * - SemiBold (600): Emphasis, labels
+ * - Bold (700): Headings, important values
+ * - ExtraBold (800): Hero elements, level numbers
+ * 
+ * SPACING SYSTEM:
+ * -----------------------------------------------------------------------------
+ * Based on 4px base unit for consistency:
+ * - 4px: Minimal spacing (between tightly grouped elements)
+ * - 8px: Small spacing (inside small components)
+ * - 12px: Medium-small spacing (button padding, list gaps)
+ * - 16px: Medium spacing (card padding, section gaps)
+ * - 20px: Medium-large spacing (component separation)
+ * - 24px: Large spacing (section padding)
+ * - 32px: Extra large spacing (major sections)
+ * - 48px: Maximum spacing (page-level separation)
+ * 
+ * BORDER RADIUS:
+ * - 4px: Small elements (dots, tiny badges)
+ * - 8px: Buttons, inputs, small cards
+ * - 12px: Medium components, modals
+ * - 16px: Cards, panels
+ * - 20px: Large cards
+ * - 24px: Hero elements
+ * - 9999px: Pills, circular elements
+ * 
+ * LAYOUT DECISIONS:
+ * -----------------------------------------------------------------------------
+ * - Grid-based card layout with auto-fill for responsiveness
+ * - Maximum content width of 1400-1600px for readability
+ * - Sticky header for constant access to stats and actions
+ * - Tab-based navigation for clear content separation
+ * - Modal overlays for focused interactions
+ * 
+ * INTERACTIVE ELEMENTS:
+ * -----------------------------------------------------------------------------
+ * - Hover states: scale(1.02-1.05), color shifts, shadow increases
+ * - Active states: scale(0.95-0.98) for press feedback
+ * - Focus states: visible outlines for accessibility
+ * - Transitions: 0.2-0.3s ease for smooth interactions
+ * - Animations: Framer Motion for complex animations
+ * 
+ * SHADOWS & DEPTH:
+ * - Level 1: 0 2px 8px rgba(0,0,0,0.2) - Subtle elevation
+ * - Level 2: 0 4px 20px rgba(0,0,0,0.3) - Cards
+ * - Level 3: 0 8px 30px rgba(0,0,0,0.4) - Modals, dropdowns
+ * - Colored shadows: For category/rarity emphasis
+ * 
+ * ============================================================================
+ */
+
+/* CSS Custom Properties (Design Tokens) */
+:root {
+  /* Primary Brand Colors */
+  --color-primary: #6366f1;
+  --color-primary-dark: #4f46e5;
+  --color-secondary: #8b5cf6;
+  --color-accent: #a855f7;
+
+  /* Background Colors */
+  --color-bg-dark: #0f172a;
+  --color-bg-surface: #1e293b;
+  --color-bg-elevated: #334155;
+
+  /* Text Colors */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: rgba(255, 255, 255, 0.7);
+  --color-text-tertiary: rgba(255, 255, 255, 0.5);
+  --color-text-disabled: rgba(255, 255, 255, 0.3);
+
+  /* Status Colors */
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+
+  /* Typography */
+  --font-display: 'Fredoka One', cursive;
+  --font-body: 'Nunito', sans-serif;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.2s ease;
+  --transition-slow: 0.3s ease;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Reset & Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Background gradient effect */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(168, 85, 247, 0.08) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-normal);
+}
+
+a:hover {
+  color: var(--color-secondary);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Selection */
+::selection {
+  background: rgba(99, 102, 241, 0.4);
+  color: white;
+}
+
+/* Focus Visible */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Button Reset */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Input Reset */
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Image */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Utility Classes */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

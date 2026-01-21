@@ -1,0 +1,84 @@
+/**
+ * ============================================================================
+ * NAVIGATION TABS - STYLES
+ * ============================================================================
+ */
+
+.navigation-tabs {
+  padding: 0 24px;
+  margin-bottom: 8px;
+}
+
+.tabs-container {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 6px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tab-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.tab-button:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.tab-button.active {
+  color: white;
+}
+
+.tab-icon {
+  font-size: 18px;
+}
+
+.tab-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3) 0%, rgba(139, 92, 246, 0.2) 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  z-index: -1;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .navigation-tabs {
+    padding: 0 16px;
+  }
+
+  .tab-button {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+
+  .tab-label {
+    display: none;
+  }
+
+  .tab-icon {
+    font-size: 22px;
+  }
+}

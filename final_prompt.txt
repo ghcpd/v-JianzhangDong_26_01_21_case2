@@ -1,0 +1,74 @@
+You are a senior frontend engineer. Generate a complete UI case sample according to the following requirements:
+
+## 1. Real-world Use Case: Personal Habit & Gamified Productivity Tracker
+A user can track daily habits, set goals, earn achievements, and visualize progress in a colorful, gamified interface that motivates consistent behavior.
+
+## 2. Functional Requirements: Implement the following 5 features:
+
+### (1) Add & Manage Habits
+Users can add new habits with name, category (Health, Learning, Productivity, Fitness, etc.), frequency, and optional color/icon.
+
+### (2) Update Habit Progress
+Users can mark habits as completed daily and track streaks over time.
+
+### (3) Delete or Pause Habits
+Users can remove or temporarily pause habits, with confirmation prompts to prevent mistakes.
+
+### (4) Habit Dashboard & Analytics
+Display habits in a visually engaging grid or card layout with progress bars, streak counters, and sorting/filtering options.
+
+### (5) Gamification & Achievements
+Show badges, points, or level-ups as users maintain habits, and provide visual summaries of accomplishments.
+
+## 3. Technical Requirements:
+
+- **Programming language**: React.js with TypeScript
+- **Page style**: Colorful, playful, and gamified web application interface
+- **Layout**: Vibrant and visually appealing, with bright accent colors for habit categories, progress bars, and achievements
+- **UI**: Responsive, interactive, and prioritize fun and motivation alongside usability
+- **Documentation**: Include comments or documentation explaining:
+  - Color palette choices
+  - Typography hierarchy
+  - Spacing system
+  - Card/grid layout decisions
+  - Interactive elements design
+
+## 4. Startup Script:
+
+- Generate a `start.bat` file that can start the project on Windows with a single click or command
+- The application **MUST start on port 3001** (not the default port)
+- Automatically open the default browser to view the page at http://localhost:3001
+- Ensure the startup process is simple, with no hidden dependencies or complex configuration
+
+## 5. Documentation:
+
+Generate a `README.md` file containing:
+- Project overview and real-world use case
+- List of features and explanation of how each feature is implemented
+- Instructions on how to run `start.bat` to view the UI
+- Any dependency installation or environment requirements (if applicable)
+- Documentation should be clear and easy to follow so anyone can replicate the setup
+
+## 6. Additional Requirements:
+
+- Code should be clean, with intuitive naming and complete comments
+- UI output and test logs should be self-explanatory
+- Use a clear project structure
+- All files should be created and ready to run
+- The complete project should work out of the box when `start.bat` is executed
+
+## 7. Deliverables:
+
+Create a complete, functional React TypeScript application with:
+- All source code files properly organized
+- package.json with all necessary dependencies
+- tsconfig.json with appropriate TypeScript configuration
+- HTML template and manifest files
+- All component files (.tsx and .css)
+- Context/state management files
+- Type definitions
+- Global styles with design documentation
+- start.bat configured to run on port 3001
+- README.md with comprehensive documentation
+
+The final application should be production-ready, visually stunning, highly interactive, and fully functional with all 5 required features implemented.
